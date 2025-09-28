@@ -1,0 +1,65 @@
+CREATE TABLE users(
+    id int AUTO_INCREMENT PRIMARY KEY,
+    username varchar(100),
+    email varchar(100),
+    password varchar(100)
+    );
+
+    CREATE TABLE donars (
+    id int PRIMARY KEY AUTO_INCREMENT,
+    name varchar(100), 
+    email varchar(100),
+    username varchar(100),
+    password varchar(100),
+    blood_group varchar (100),
+    gender varchar(100),
+    contact varchar(100),
+    dob date,
+    address text
+    );
+    
+  CREATE TABLE donors (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100) NOT NULL,
+  email VARCHAR(100) NOT NULL,
+  contact VARCHAR(15) NOT NULL,
+  blood_group VARCHAR(5) NOT NULL,
+  gender VARCHAR(100),
+  created_date DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE `units` (
+  `id` INT AUTO_INCREMENT PRIMARY KEY,
+  `blood_group` VARCHAR(5) NOT NULL,
+  `quantity` INT NOT NULL DEFAULT 0,
+  `updated_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+INSERT INTO `units` (`blood_group`, `quantity`)
+VALUES
+  ('A+', 100), ('A-', 50),
+  ('B+', 80),  ('B-', 40),
+  ('O+', 120), ('O-', 60),
+  ('AB+', 30), ('AB-', 20);
+
+
+CREATE TABLE pending_users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100),
+  email VARCHAR(100) UNIQUE,
+  contact VARCHAR(20),
+  status ENUM('pending', 'approved', 'rejected') DEFAULT 'pending',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS requests (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    patient_name VARCHAR(100) NOT NULL,
+    blood_group VARCHAR(5) NOT NULL,
+    request_date DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    donor_id INT NULL,
+    status ENUM('pending','approved','rejected') NOT NULL DEFAULT 'pending',
+    FOREIGN KEY (donor_id) REFERENCES donors(id) ON DELETE SET NULL
+);
+
+
